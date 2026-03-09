@@ -63,10 +63,10 @@ def get_q_and_a_dict(match_string):
         }
     """
     # Split question from options at the first option line (starts with 'a.' or 'A.')
-    question, options = split_text("\n(?=[Aa][.])", match_string)
+    question, options = split_text(r"\n(?=[Aa][.])", match_string)
 
     # Remove question number prefix (e.g "12." or "12. ")
-    question = re.sub("^\d+[. ]{1,2}", "", question)
+    question = re.sub(r"^\d+[. ]{1,2}", "", question)
 
     # Parse options into list
     options = options.strip("\n").split("\n")
