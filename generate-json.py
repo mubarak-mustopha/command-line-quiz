@@ -178,8 +178,8 @@ if __name__ == "__main__":
         "--start",
         "-s",
         type=int,
-        default=30,
-        help="Page number to start parsing (default: 30)",
+        default=1,
+        help="Page number to start parsing (default: 1)",
     )
     parser.add_argument(
         "--end",
