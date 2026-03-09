@@ -27,18 +27,27 @@ A Python-based tool I built during my 100 level to extract multiple-choice quest
 
 ### Setup
 
-1. Clone or download this repository
+1. Clone this repository
+```bash
+git clone https://github.com/mubarak-mustopha/command-line-quiz.git
+```
+2. Create a virtual environment and activate it
+```bash
+cd command-line-quiz
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
 2. Install required dependencies:
 ```bash
-pip install pdfplumber --break-system-packages
+pip install -r requirements.txt
 ```
 
 ## Usage
 
 ### Extracting Questions from PDF
 
-Basic usage with defaults (starts at page 30, outputs to `gns-test.json`):
+Basic usage with defaults (starts at page 1, outputs to `gns-test.json`):
 ```bash
 python generate-json.py
 ```
@@ -53,7 +62,7 @@ python generate-json.py --pdf my-exam.pdf --start 1 --end 50 --output questions.
 | Option | Short | Default | Description |
 |--------|-------|---------|-------------|
 | `--pdf` | `-p` | `./gns106+++.pdf` | Path to the PDF file to parse |
-| `--start` | `-s` | `30` | Page number to start parsing |
+| `--start` | `-s` | `1` | Page number to start parsing |
 | `--end` | `-e` | None | Page number to end parsing (parses to end if not specified) |
 | `--output` | `-o` | `gns-test.json` | Path for the output JSON file |
 
