@@ -33,3 +33,20 @@ jobs:
     - name: Greeting From The Base
       if: github.repository == 'mubarak-mustopha/command-line-quiz'
       run: echo "Greetings from the boss $GITHUB_REPOSITORY_OWNER"
+
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set up ruff-action
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          version-file: "requirements-dev.txt"
+          
+      - name: Run lint checks using ruff
+        run: ruff check --output-format=github
+
+      - name: Run format checks using ruff
+        run: ruff format --check --diff
+        continue-on-error: true
+  
